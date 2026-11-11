@@ -11,7 +11,7 @@ const fmtShort = s => s.split('-').reverse().slice(0, 2).join('/')
 const fmtDur = m => m % 60 === 0 ? m / 60 + 'h' : m + ' min'
 
 export default function Booking() {
-  const days = useMemo(() => Array.from({ length: 21 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() + k); return d }).filter(d => d.getDay() !== 0), [])
+  const days = useMemo(() => Array.from({ length: 31 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() + k); return d }).filter(d => d.getDay() !== 0), [])
   const [f, setF] = useState({ service: [], date: '', time: '', name: '', phone: '' })
   const [err, setErr] = useState('')
   const [saving, setSaving] = useState(false)
@@ -73,7 +73,7 @@ export default function Booking() {
       <header className="book-top">
         <a href="/" className="back"><FaArrowLeft /> Voltar ao site</a>
         <div className="logo">
-          <a className="logo" href="/"><FaCut />Alex Navalex</a>
+          <a className="logo" href="/"><FaCut />Barbeiro Navalex</a>
         </div>
       </header>
 
